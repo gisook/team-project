@@ -1,6 +1,32 @@
 [gd_scene format=3 uid="uid://lvsrmron2rrl"]
 
-[node name="ChoiceButton" type="Button" unique_id=229683529]
-custom_minimum_size = Vector2(500, 50)
+[ext_resource type="Texture2D" uid="uid://bei23w3hysnve" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/dialog box big.png" id="1_mns0b"]
+
+[node name="ChoiceButton" type="TextureButton" unique_id=1101798663]
+custom_minimum_size = Vector2(350, 60)
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -744.0
+offset_bottom = 48.0
+grow_horizontal = 2
 size_flags_horizontal = 4
-text = "선택지 1"
+texture_normal = ExtResource("1_mns0b")
+stretch_mode = 0
+flip_h = true
+
+[node name="Label" type="Label" parent="." unique_id=1708515250]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 10.0
+offset_right = -9.0
+offset_bottom = -11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "test"
+horizontal_alignment = 1
+vertical_alignment = 1

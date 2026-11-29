@@ -32,6 +32,10 @@ window/size/viewport_height=730
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="uid://dqewsvm5lf6gg"
+
 [input]
 
 move_up={

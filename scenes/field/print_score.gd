@@ -111,19 +111,19 @@ func _show_results() -> void:
 			var lines := PackedStringArray()
 
 			lines.append(
-				"정확도: %s"
+				"accuracy_score: %s"
 				% _format_score(score.get("accuracy_score", null))
 			)
 			lines.append(
-				"유창성: %s"
+				"fluency_score: %s"
 				% _format_score(score.get("fluency_score", null))
 			)
 			lines.append(
-				"완전성: %s"
+				"completeness_score: %s"
 				% _format_score(score.get("completeness_score", null))
 			)
 			lines.append(
-				"종합 점수: %s"
+				"pron_score: %s"
 				% _format_score(score.get("pron_score", null))
 			)
 

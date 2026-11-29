@@ -40,7 +40,7 @@ theme_override_constants/separation = 24
 [node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1023278994]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "평가 결과"
+text = "RESULT"
 horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=860199283]
@@ -58,6 +58,6 @@ custom_minimum_size = Vector2(180, 48)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 22
-text = "확인"
+text = "ok"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
