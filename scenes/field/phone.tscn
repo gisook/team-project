@@ -1,17 +1,10 @@
 [gd_scene format=3 uid="uid://c4br3r26opem2"]
 
 [ext_resource type="Script" uid="uid://lkbsobmjxmp2" path="res://scenes/field/phone.gd" id="1_33csu"]
+[ext_resource type="Texture2D" uid="uid://b6yduw4m35lah" path="res://image/Sprout Lands - UI Pack - Basic pack/front.png" id="2_xn75y"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fq62y"]
-bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xrivr"]
+texture = ExtResource("2_xn75y")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_33csu"]
 content_margin_left = 4.0
@@ -74,6 +67,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(447, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BgColor:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_ctyum"]
 resource_name = "close"
@@ -89,6 +94,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(0.04903651, 1),
 "update": 0,
 "values": [Vector2(447, 165), Vector2(447, 829)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BgColor:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_xn75y"]
@@ -106,6 +123,18 @@ tracks/0/keys = {
 "update": 0,
 "values": [Vector2(447, 829), Vector2(447, 165)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("BgColor:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ctyum"]
 _data = {
@@ -116,6 +145,15 @@ _data = {
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=2085269762]
 script = ExtResource("1_33csu")
+
+[node name="BgColor" type="ColorRect" parent="." unique_id=777310789]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
 
 [node name="Panel" type="Panel" parent="." unique_id=1575734983]
 anchors_preset = 8
@@ -129,7 +167,23 @@ offset_right = 100.0
 offset_bottom = 199.99878
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fq62y")
+rotation = -0.0006028071
+theme_override_styles/panel = SubResource("StyleBoxTexture_xrivr")
+
+[node name="ColorRect" type="ColorRect" parent="Panel" unique_id=2008302770]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.510934
+offset_top = 5.9283223
+offset_right = -4.489853
+offset_bottom = -5.9443665
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0017761998
+color = Color(0.12225223, 0.12225223, 0.12225223, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=1716661802]
 layout_mode = 1
