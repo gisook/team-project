@@ -1,6 +1,26 @@
 [gd_scene format=3 uid="uid://lvsrmron2rrl"]
 
+[ext_resource type="Texture2D" uid="uid://ceymlnspbrq17" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/UI Big Play Button.png" id="1_mns0b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1gh45"]
+texture = ExtResource("1_mns0b")
+region_rect = Rect2(0, 0, 95, 31)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_goin8"]
+texture = ExtResource("1_mns0b")
+region_rect = Rect2(96, 0, 95, 31)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6rie8"]
+texture = ExtResource("1_mns0b")
+region_rect = Rect2(0, 0, 95, 31)
+modulate_color = Color(0.5006195, 0.5006196, 0.5006196, 1)
+
 [node name="ChoiceButton" type="Button" unique_id=229683529]
 custom_minimum_size = Vector2(500, 50)
+offset_right = 654.0
+offset_bottom = 125.0
 size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxTexture_1gh45")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_goin8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6rie8")
 text = "선택지 1"

@@ -1,7 +1,29 @@
 [gd_scene format=3 uid="uid://doh4osupbuxpx"]
 
 [ext_resource type="Script" uid="uid://c3m5fy0cgpv1v" path="res://scenes/system/record.gd" id="1_yhbhf"]
+[ext_resource type="Texture2D" uid="uid://bd4y08m718jv0" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/Premade dialog box  big.png" id="2_1gh45"]
 [ext_resource type="PackedScene" path="res://scenes/system/audio_check.tscn" id="2_audio_check"]
+[ext_resource type="Texture2D" uid="uid://ceymlnspbrq17" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/UI Big Play Button.png" id="4_goin8"]
+[ext_resource type="Texture2D" uid="uid://cntpqp74c10j6" path="res://image/Characters_free/Adam_idle_16x16.png" id="5_goin8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7qsv3"]
+texture = ExtResource("2_1gh45")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fvkrv"]
+texture = ExtResource("4_goin8")
+region_rect = Rect2(0, 30, 95, 33)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0frv"]
+texture = ExtResource("4_goin8")
+region_rect = Rect2(96, 30, 95, 33)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6rie8"]
+texture = ExtResource("4_goin8")
+region_rect = Rect2(96, 33, 95, 33)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5h11f"]
+texture = ExtResource("5_goin8")
+region_rect = Rect2(47.65358, 8.280847, 16.34642, 19.32547)
 
 [sub_resource type="AudioStreamMicrophone" id="AudioStreamMicrophone_xrivr"]
 
@@ -12,8 +34,10 @@ script = ExtResource("1_yhbhf")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 481.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_7qsv3")
 
 [node name="TargetTextLabel" type="Label" parent="Panel" unique_id=1174668075]
 layout_mode = 1
@@ -21,24 +45,27 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -123.5
-offset_bottom = -100.5
+offset_left = 237.0
+offset_top = -39.5
+offset_right = -48.0
+offset_bottom = 65.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "읽을 텍스트"
 horizontal_alignment = 1
 
-[node name="AudioCheck" parent="Panel" instance=ExtResource("2_audio_check")]
+[node name="AudioCheck" parent="Panel" unique_id=658680158 instance=ExtResource("2_audio_check")]
 layout_mode = 1
+anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -25.5
-offset_top = -275.0
-offset_right = 25.5
-offset_bottom = -212.0
+offset_left = 241.0
+offset_top = -312.0
+offset_right = 292.0
+offset_bottom = -249.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -48,13 +75,23 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 455.0
-offset_top = -192.0
-offset_right = -455.0
-offset_bottom = -184.0
+offset_left = 863.0
+offset_top = -313.0
+offset_right = -3.0
+offset_bottom = -253.0
 grow_horizontal = 2
 grow_vertical = 0
-text = "녹음"
+theme_override_styles/normal = SubResource("StyleBoxTexture_fvkrv")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k0frv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6rie8")
+
+[node name="Label" type="Label" parent="Panel" unique_id=975943683]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 59.0
+offset_right = 177.0
+offset_bottom = 184.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_5h11f")
 
 [node name="MicPlayer" type="AudioStreamPlayer2D" parent="." unique_id=1529308640]
 stream = SubResource("AudioStreamMicrophone_xrivr")
