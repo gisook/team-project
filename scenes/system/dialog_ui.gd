@@ -18,6 +18,7 @@ var _record_on_enter: bool = false
 var _record_text: String = ""
 var _showing_choices: bool = false
 var _recording: bool = false
+var _sequence_running: bool = false
 
 func _ready():
 	dialog_box.visible = false
@@ -39,6 +40,41 @@ func show_dialogue(text: String, choice_on: bool = true, record_text: String = "
 		show_message(text)
 		_record_text = record_text
 		_record_on_enter = true
+
+# 선택지와 녹음 문장이 없는 대사는 닫기 입력을 기다립니다.
+func play_sequence(dialogues_by_id: Dictionary, start_id: String) -> void:
+	if _sequence_running or _recording or dialog_box.visible:
+		return
+	_sequence_running = true
+	var current_id := start_id
+
+	while not current_id.is_empty():
+		if not dialogues_by_id.has(current_id):
+			push_warning("등록되지 않은 대화 ID: " + current_id)
+			break
+
+		var dialogue: Dictionary = dialogues_by_id[current_id]
+		var text := String(dialogue["text"])
+		var record_text := String(dialogue.get("record_text", ""))
+		var branches: Dictionary = dialogue.get("choices", {})
+		var next_id := String(dialogue.get("next_id", ""))
+
+		if not branches.is_empty():
+			show_choices(text, branches.keys())
+			var selected_text: String = await choice_selected
+			next_id = String(branches[selected_text])
+		elif record_text.is_empty():
+			show_message(text)
+			await message_closed
+		else:
+			show_dialogue(text, false, record_text)
+			await record_message_finished
+
+		current_id = next_id
+		if not current_id.is_empty():
+			await get_tree().process_frame
+
+	_sequence_running = false
 
 func show_choices(text: String, choices: Array):
 	_record_on_enter = false
@@ -104,6 +140,8 @@ func _input(event):
 
 	# 같은 키 입력이 뒤쪽 NPC나 녹음 UI로 전달되지 않도록 먼저 소비합니다.
 	get_viewport().set_input_as_handled()
+	if _showing_choices:
+		return
 	dialog_box.visible = false
 
 	if _record_on_enter:
@@ -113,5 +151,5 @@ func _input(event):
 		_recording = true
 		# 현재 입력 처리가 끝난 다음 녹음창을 엽니다.
 		call_deferred("_record_without_choice", record_text)
-	elif not _showing_choices:
+	else:
 		message_closed.emit()

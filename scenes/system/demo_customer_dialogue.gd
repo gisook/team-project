@@ -1,16 +1,42 @@
 extends RefCounted
 
-# 편의점 데모 대화 내용만 별도 파일로 분리합니다.
-const FIRST_LINE: String = "안녕하세요"
-const RECORD_LINE: String = "어서 오세요. 무엇을 찾으세요?"
-const LAST_LINE: String = "저녁으로 간단하게 먹을 걸 찾고 있어요."
+const DEFAULT_START_ID := "greeting"
 
-static func run(dialog_ui) -> void:
-	# choice_on = false: 선택지 없이 Enter를 누르면 녹음으로 이동합니다.
-	dialog_ui.show_dialogue(FIRST_LINE, false, RECORD_LINE)
-	await dialog_ui.record_message_finished
+const DIALOGUES := {
+	"greeting": {
+		"text": "저녁 식사 대용 제품 추천해주세요.",
+		"choices": {
+			"치킨도시락을 추천 드립니다.": "lunch",
+			"이 돈까스 삼각김밥을 추천드립니다.": "rice_ball",
+		},
+	},
+	"lunch": {
+		"text": "이걸 추천해준 이유가 뭔가요?",
+		"choices": {
+			"여기 도시락 중에서 가장 맛있습니다.": "lunch_select",
+		},
+	},
+	"rice_ball": {
+		"text": "이걸 추천해준 이유가 뭔가요?",
+		"choices": {
+			"가격도 착하고 맛있고 든든합니다.": "rice_ball_select",
+		},
+	},
+	"lunch_select": {
+		"text": "8000d원? 좀 많이 비싸네요, 아까 그 삼각김밥 줘보세요",
+		"next_id": "rice_ball_select",
+	},
+	"rice_ball_select": {
+		"text": "1500원 치고는 많이 든든하네요, 이걸로 결제할게요",
+		"choices": {
+			"넵, 1500원 결제 도와드릴게요": "sell",
+		},
+	},
+	"sell": {
+		"text": "수고하세요",
+		"choices": {"안녕히 계세요": ""},
+	},
+}
 
-	# 녹음 종료 입력이 마지막 대화를 바로 닫지 않도록 다음 프레임에 표시합니다.
-	await dialog_ui.get_tree().process_frame
-	dialog_ui.show_message(LAST_LINE)
-	await dialog_ui.message_closed
+static func run(dialog_ui, start_id: String = DEFAULT_START_ID) -> void:
+	await dialog_ui.play_sequence(DIALOGUES, start_id)
