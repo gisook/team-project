@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c507v4mxao25b"]
+
+[ext_resource type="Texture2D" uid="uid://bei23w3hysnve" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/dialog box big.png" id="1_t5qq6"]
+
+[node name="TextureRect" type="TextureRect" unique_id=524868169]
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 199.0
+offset_top = -230.0
+offset_right = -200.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_t5qq6")
+
+[node name="TextLabel" type="Label" parent="." unique_id=1658157173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 34.0
+offset_top = 24.0
+offset_right = -18.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "dfasfg"
+horizontal_alignment = 1
+vertical_alignment = 1

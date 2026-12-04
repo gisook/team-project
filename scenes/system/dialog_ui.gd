@@ -1,10 +1,11 @@
 extends CanvasLayer
 
 signal choice_selected(choice_text: String)
+@warning_ignore("unused_signal")
 signal message_closed
 
 @onready var dialog_box = $DialogBox
-@onready var text_label = $DialogBox/TextLabel
+@onready var text_label = $DialogBox/TextureRect/TextLabel
 @onready var vbox_container = $DialogBox/VBoxContainer
 
 # 1. 분리해둔 버튼 씬 파일을 메모리에 미리 불러옵니다(preload).
@@ -27,7 +28,8 @@ func show_choices(text: String, choices: Array):
 	for choice_text in choices:
 		# 2. 씬 파일(PackedScene)로부터 새로운 버튼 노드를 생성(instantiate)합니다.
 		var new_btn = choice_button_scene.instantiate()
-		new_btn.text = choice_text
+		var label: Label = new_btn.get_node("Label")
+		label.text = choice_text
 		
 		new_btn.pressed.connect(func(): on_choice_clicked(choice_text))
 		vbox_container.add_child(new_btn)

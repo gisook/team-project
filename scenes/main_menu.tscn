@@ -1,9 +1,72 @@
 [gd_scene format=3 uid="uid://jqpw4dw212s7"]
 
 [ext_resource type="Script" uid="uid://dumppiw7gqtij" path="res://scripts/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="Texture2D" uid="uid://ctcfu0cw6dlio" path="res://images.jpg" id="1_l6cm7"]
-[ext_resource type="PackedScene" uid="uid://brydx5jaimkvy" path="res://scenes/button/QuitButton.tscn" id="3_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://dpc1c2mn0rlry" path="res://image/Characters_free/Adam_idle_anim_16x16.png" id="2_8ln24"]
+[ext_resource type="Shader" uid="uid://b4dh0fivx3lr3" path="res://scenes/main_menu.gdshader" id="2_oa1go"]
+[ext_resource type="Texture2D" uid="uid://bei23w3hysnve" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Dialouge UI/dialog box big.png" id="2_rtw2f"]
 [ext_resource type="Script" uid="uid://cepaxwj803nnm" path="res://scenes/button/quit_button.gd" id="4_wu84c"]
+[ext_resource type="Texture2D" uid="uid://ceymlnspbrq17" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/UI Big Play Button.png" id="5_rtw2f"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xrivr"]
+shader = ExtResource("2_oa1go")
+shader_parameter/color_a = Color(0.17, 0.23, 0.29, 1)
+shader_parameter/color_b = Color(0.2, 0.27, 0.35, 1)
+shader_parameter/tile_size = 32.0
+shader_parameter/speed = 15.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtw2f"]
+atlas = ExtResource("2_8ln24")
+region = Rect2(288, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oa1go"]
+atlas = ExtResource("2_8ln24")
+region = Rect2(304, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbmy8"]
+atlas = ExtResource("2_8ln24")
+region = Rect2(320, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jk1qb"]
+atlas = ExtResource("2_8ln24")
+region = Rect2(336, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dd4i"]
+atlas = ExtResource("2_8ln24")
+region = Rect2(352, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgwnu"]
+atlas = ExtResource("2_8ln24")
+region = Rect2(368, 0, 16, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtw2f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oa1go")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbmy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jk1qb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dd4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgwnu")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("5_rtw2f")
+region = Rect2(0, 0, 96, 32)
 
 [node name="MainMenu" type="Control" unique_id=1024452773]
 layout_mode = 3
@@ -14,6 +77,24 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ekxnf")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1663646405]
+material = SubResource("ShaderMaterial_xrivr")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Character" type="AnimatedSprite2D" parent="." unique_id=1168987287]
+position = Vector2(848, 120.00001)
+scale = Vector2(10, 10)
+sprite_frames = SubResource("SpriteFrames_13qdw")
+animation = &"idle"
+autoplay = "idle"
+frame = 2
+frame_progress = 0.9449702
+
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1277509116]
 layout_mode = 1
 anchors_preset = 15
@@ -21,7 +102,39 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_l6cm7")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect" unique_id=1491403628]
+layout_mode = 1
+offset_left = 69.0
+offset_top = 64.0
+offset_right = 734.3333
+offset_bottom = 264.0
+texture = ExtResource("2_rtw2f")
+flip_h = true
+
+[node name="Label" type="Label" parent="TextureRect/TextureRect" unique_id=1722087979]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -253.0
+offset_top = -59.0
+offset_right = 252.99997
+offset_bottom = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_colors/font_shadow_color = Color(0.12941177, 0.078431375, 0.047058824, 0.78431374)
+theme_override_colors/font_outline_color = Color(0.23921569, 0.14901961, 0.09411765, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 110
+text = "hanmadi"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CenterContainer" type="VBoxContainer" parent="." unique_id=1476125949]
 custom_minimum_size = Vector2(200, 80)
@@ -32,21 +145,74 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -100.0
-offset_top = -40.0
+offset_top = 120.0
 offset_right = 100.0
-offset_bottom = 40.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 
-[node name="StartButton" type="Button" parent="CenterContainer" unique_id=582959375]
+[node name="StartButton" type="TextureButton" parent="CenterContainer" unique_id=1082764488]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
-text = "게임 시작"
+texture_normal = SubResource("AtlasTexture_xrivr")
+stretch_mode = 0
 
-[node name="QuitButton" parent="CenterContainer" unique_id=1783816946 node_paths=PackedStringArray("quit_dialog") instance=ExtResource("3_bqqt6")]
+[node name="Label" type="Label" parent="CenterContainer/StartButton" unique_id=434382966]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = -14.0
+offset_right = 41.5
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_colors/font_shadow_color = Color(0.12941177, 0.078431375, 0.047058824, 0.78431374)
+theme_override_colors/font_outline_color = Color(0.23921569, 0.14901961, 0.09411765, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 30
+text = "start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer" unique_id=1341341438 node_paths=PackedStringArray("quit_dialog")]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+texture_normal = SubResource("AtlasTexture_xrivr")
+stretch_mode = 0
 script = ExtResource("4_wu84c")
 quit_dialog = NodePath("../../QuitConfirmDialog")
+
+[node name="Label" type="Label" parent="CenterContainer/QuitButton" unique_id=327695391]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.5
+offset_top = -14.0
+offset_right = 41.5
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_colors/font_shadow_color = Color(0.12941177, 0.078431375, 0.047058824, 0.78431374)
+theme_override_colors/font_outline_color = Color(0.23921569, 0.14901961, 0.09411765, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 30
+text = "quit"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="QuitConfirmDialog" type="ConfirmationDialog" parent="." unique_id=1841210575]
 oversampling_override = 1.0

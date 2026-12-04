@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://7kr0n3d1ehy"]
+
+[ext_resource type="Texture2D" uid="uid://cwuecj4775kel" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Setting menu.png" id="1_3y1ss"]
+[ext_resource type="Script" uid="uid://e4jvfbl86wg7" path="res://scenes/system/pausemenu.gd" id="1_r3mgg"]
+[ext_resource type="Texture2D" uid="uid://ceymlnspbrq17" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/UI Big Play Button.png" id="2_r3mgg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xrivr"]
+atlas = ExtResource("1_3y1ss")
+region = Rect2(135.51424, 9.436453, 112.355545, 126.52828)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.70980394, 0.57254905, 0.40784314, 1)
+border_color = Color(0.47843137, 0.34509805, 0.2627451, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
+atlas = ExtResource("2_r3mgg")
+region = Rect2(0, 0, 95.59056, 30.539845)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2ng0"]
+atlas = ExtResource("2_r3mgg")
+region = Rect2(96, 0, 96, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dq1o8"]
+atlas = ExtResource("2_r3mgg")
+region = Rect2(96, 0, 96, 32)
+
+[node name="Pausemenu" type="CanvasLayer" unique_id=1020764031]
+script = ExtResource("1_r3mgg")
+
+[node name="MenuPanel" type="Panel" parent="." unique_id=745136193]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MenuPanel" unique_id=1115367652]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -199.0
+offset_right = 150.0
+offset_bottom = 199.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_xrivr")
+
+[node name="ColorRect" type="Panel" parent="MenuPanel/TextureRect" unique_id=112045446]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 45.0
+offset_right = -40.0
+offset_bottom = 95.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrivr")
+
+[node name="Label" type="Label" parent="MenuPanel/TextureRect/ColorRect" unique_id=1964592037]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -14.0
+offset_right = 40.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9529412, 0.8392157, 1)
+theme_override_colors/font_outline_color = Color(0.2901961, 0.17254902, 0.11372549, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 36
+text = "Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume" type="TextureButton" parent="MenuPanel/TextureRect" unique_id=1700642955]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -57.0
+offset_right = 100.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture_normal = SubResource("AtlasTexture_13qdw")
+texture_pressed = SubResource("AtlasTexture_s2ng0")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/TextureRect/Resume" unique_id=263930657]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -6.5
+offset_right = 20.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23921569, 0.18039216, 0.11764706, 1)
+theme_override_colors/font_shadow_color = Color(0.7882353, 0.6509804, 0.4745098, 0.74509805)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = -2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 20
+text = "resume"
+
+[node name="Quit" type="TextureButton" parent="MenuPanel/TextureRect" unique_id=922544469]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 7.0
+offset_right = 100.0
+offset_bottom = 57.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture_normal = SubResource("AtlasTexture_13qdw")
+texture_pressed = SubResource("AtlasTexture_dq1o8")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="MenuPanel/TextureRect/Quit" unique_id=1349968792]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -6.5
+offset_right = 20.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23921569, 0.18039216, 0.11764706, 1)
+theme_override_colors/font_shadow_color = Color(0.7882353, 0.6509804, 0.4745098, 0.74509805)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = -2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 20
+text = "quit"

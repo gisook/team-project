@@ -24,6 +24,7 @@ driver/enable_input=true
 
 DialogUi="*uid://cw7oybrb4dyx4"
 Record="*uid://doh4osupbuxpx"
+Pausemenu="*uid://7kr0n3d1ehy"
 
 [display]
 
@@ -31,6 +32,10 @@ window/size/viewport_width=1094
 window/size/viewport_height=730
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="uid://dqewsvm5lf6gg"
 
 [input]
 
