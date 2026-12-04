@@ -56,6 +56,6 @@ func on_choice_clicked(choice_text: String):
 	choice_selected.emit(choice_text)
 
 func _input(event):
-	if dialog_box.visible and event.is_action_pressed("interaction"):
+	if dialog_box.visible and (event.is_action_pressed("interaction") or event.is_action_pressed("cancle")):
 		dialog_box.visible = false
 		get_viewport().set_input_as_handled()

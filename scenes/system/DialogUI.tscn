@@ -14,8 +14,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" parent="DialogBox" unique_id=524868169 instance=ExtResource("2_7qsv3")]
-layout_mode = 0
-anchors_preset = 0
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -88.0
+offset_top = -218.5
+offset_right = 88.0
+offset_bottom = -85.5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="DialogBox" unique_id=1347472951]
 layout_mode = 1
