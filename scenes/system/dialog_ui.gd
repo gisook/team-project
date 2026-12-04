@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal choice_selected(choice_text: String)
+@warning_ignore("unused_signal")
 signal message_closed
 
 @onready var dialog_box = $DialogBox

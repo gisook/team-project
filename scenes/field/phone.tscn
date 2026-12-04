@@ -93,7 +93,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.04903651, 1),
 "update": 0,
-"values": [Vector2(447, 165), Vector2(447, 829)]
+"values": [Vector2(147, 165), Vector2(147, 829)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -121,7 +121,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.04903651, 1),
 "update": 0,
-"values": [Vector2(447, 829), Vector2(447, 165)]
+"values": [Vector2(147, 829), Vector2(147, 165)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
