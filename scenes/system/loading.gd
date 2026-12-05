@@ -1,9 +1,9 @@
 extends Node
 
-# PC에서 Godot와 서버를 함께 실행할 때 사용합니다.
-# 휴대폰 등 실기기에서는 서버 PC의 LAN IP로 변경하세요.
+# 기존 로그인 및 업로드 설정과 동일한 팀원 서버를 사용합니다.
+# 발음 평가 API 경로는 유지합니다.
 const SERVER_URL: String = \
-	"http://127.0.0.1:8000/api/pronunciation/assess"
+	"http://121.188.96.177:8000/api/pronunciation/assess"
 
 const RESULT_SCENE: String = \
 	"res://scenes/field/print_score.tscn"
