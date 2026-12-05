@@ -18,8 +18,8 @@ const DIALOGUES: Dictionary = {
 		"npc_text": "Both sound good. Which one should I choose?",
 		"choice_on": true, "record_on": false,
 		"choices": [
-			{"label": "상품 추천", "next_id": "suggestion_menu"},
-			{"label": "손님 취향 묻기", "next_id": "customer_preferences"}
+			{"label": "Recommend a product", "next_id": "suggestion_menu"},
+			{"label": "Ask about the customer's preferences", "next_id": "customer_preferences"}
 		]
 	},
 	"suggestion_menu": {

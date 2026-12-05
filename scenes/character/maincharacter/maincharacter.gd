@@ -10,6 +10,9 @@ var last_direction = "down"
 # [추가됨] 현재 하이라이트 된 가장 가까운 NPC를 기억해둘 변수
 var current_target_npc = null 
 
+func _ready() -> void:
+	add_to_group("dialogue_player")
+
 func _physics_process(delta):
 	if DialogueManager.active:
 		velocity = Vector2.ZERO
