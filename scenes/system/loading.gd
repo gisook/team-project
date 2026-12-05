@@ -20,6 +20,8 @@ var results: Array = []
 
 # 실패한 항목은 Record.session_records에 남겨 재시도할 수 있게 합니다.
 var failed_records: Array = []
+var other_records: Array = []
+var chapter_mode: bool = false
 
 var upload_started: bool = false
 var all_requests_finished: bool = false
@@ -37,6 +39,9 @@ func _ready() -> void:
 		true,
 		false
 	) as Label
+
+	if loading_label == null:
+		loading_label = find_child("Label", true, false) as Label
 
 	print("")
 	print("========== [Loading] 로딩 씬 진입 ==========")
@@ -76,13 +81,25 @@ func _start_upload() -> void:
 
 	upload_started = true
 
-	var records: Array = Record.session_records.duplicate(true)
+	chapter_mode = DialogueManager.dialogue_completed
+	var records: Array = []
+	other_records.clear()
+	for entry in Record.session_records:
+		if chapter_mode and (not entry is Dictionary or str(entry.get("session_id", "")) != DialogueManager.session_id):
+			other_records.append(entry)
+		else:
+			records.append(entry)
+	records = records.duplicate(true)
 
 	print("[Loading] 전송 대상 개수: ", records.size())
 
 	if records.is_empty():
 		print("[Loading] 전송할 녹음 데이터가 없습니다.")
-		call_deferred("_change_scene", NEXT_SCENE)
+		if chapter_mode:
+			Record.evaluation_results = DialogueManager.merge_evaluation_results([])
+			call_deferred("_change_scene", RESULT_SCENE)
+		else:
+			call_deferred("_change_scene", NEXT_SCENE)
 		return
 
 	results.clear()
@@ -234,7 +251,7 @@ func send_audio_to_server(data: Dictionary) -> void:
 
 	body.append_array(
 		(
-			str(data.get("locale", "ko-KR")) + "\r\n"
+			str(data.get("locale", Record.DEFAULT_LOCALE)) + "\r\n"
 		).to_utf8_buffer()
 	)
 
@@ -445,6 +462,8 @@ func _on_one_request_done(
 	if res is Dictionary:
 		results.append({
 			"file": file_name,
+			"reference_text": str(record_data.get("text", "")) if record_data is Dictionary else "",
+			"record_order": int(record_data.get("record_order", 0)) if record_data is Dictionary else 0,
 			"result": res
 		})
 
@@ -522,12 +541,15 @@ func _on_all_requests_done() -> void:
 	print("[Loading] 실패: ", failed_records.size())
 
 	# 이번 전송에서 성공한 결과를 저장합니다.
-	Record.evaluation_results = results.duplicate(true)
+	if chapter_mode:
+		Record.evaluation_results = DialogueManager.merge_evaluation_results(results)
+	else:
+		Record.evaluation_results = results.duplicate(true)
 
 	# 실패한 항목만 다음 재시도를 위해 남깁니다.
-	Record.session_records = failed_records.duplicate(true)
+	Record.session_records = other_records + failed_records.duplicate(true)
 
-	if failed_records.is_empty():
+	if Record.session_records.is_empty():
 		Record.record_counter = 0
 
 	if loading_label:

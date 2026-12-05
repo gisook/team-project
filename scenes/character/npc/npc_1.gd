@@ -4,12 +4,19 @@ extends CharacterBody2D
 # 방금 추가한 Label 노드를 가져옵니다.
 
 @export var current_direction: String = "down"
+# Empty uses the existing standalone NPC dialogue.
+@export var dialogue_start_id: String = ""
 
 
 func _ready():
 	anim.play("idle_" + current_direction)
 	
 func interact():
+	if not dialogue_start_id.is_empty():
+		DialogueManager.start_dialogue(dialogue_start_id)
+		return
+	if DialogueManager.active:
+		return
 	# 1. show_message 대신 show_choices를 호출하고, 두 번째 인자로 선택지 배열을 넘깁니다.
 	DialogUi.show_choices(
 		"과자는 어딨나요?", 

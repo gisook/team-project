@@ -2742,6 +2742,7 @@ zoom = Vector2(2.4, 2.4)
 
 [node name="Npc1" parent="." unique_id=972488981 groups=["NPC"] instance=ExtResource("4_fdsmj")]
 position = Vector2(33, 248)
+dialogue_start_id = "enter"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=953321115]
 
