@@ -3,6 +3,7 @@ extends Node
 signal dialogue_finished(ending_id: String)
 
 const Catalog = preload("res://scenes/system/dialogue_catalog.gd")
+const Portrait = preload("res://scenes/system/dialogue_portrait.gd")
 enum Phase { IDLE, NPC_MESSAGE, CHOICE, RECORDING, FINAL_NPC, FINAL_PLAYER, COMPLETE }
 
 var phase: Phase = Phase.IDLE
@@ -17,18 +18,22 @@ var expected_records: int = 0
 var _turn: Dictionary = {}
 var _record_next_id: String = ""
 var _evaluation_results: Array = []
+var npc_portrait: Texture2D
+var player_portrait: Texture2D
 
 func _ready() -> void:
 	DialogUi.message_closed.connect(_on_message_closed)
 	DialogUi.chapter_choice_selected.connect(_on_choice_selected)
 	Record.record_finished.connect(_on_record_finished)
 
-func start_dialogue(start_id: String) -> bool:
+func start_dialogue(start_id: String, npc_actor: Node = null) -> bool:
 	if active or Record.is_recording or Record.panel.visible or DialogUi.dialog_box.visible:
 		return false
 	if Catalog.get_dialogue(start_id).is_empty():
 		push_error("Unknown dialogue: " + start_id)
 		return false
+	npc_portrait = Portrait.from_actor(npc_actor)
+	player_portrait = Portrait.from_player(get_tree())
 	active = true
 	dialogue_completed = false
 	chapter_id = "chapter_1"
@@ -53,16 +58,18 @@ func _show_turn(id: String) -> void:
 		for choice in _turn.get("choices", []):
 			labels.append(str(choice.get("label", "")))
 		phase = Phase.CHOICE
-		var prompt: String = "추천할 상품을 선택하세요."
+		var prompt: String = "Choose a product to recommend."
+		var speaker_portrait: Texture2D = player_portrait
 		if not npc_text.is_empty():
 			prompt = "Customer: " + npc_text
-		DialogUi.show_chapter_choices(prompt, labels)
+			speaker_portrait = npc_portrait
+		DialogUi.show_chapter_choices(prompt, labels, speaker_portrait)
 	elif _turn.has("ending_id"):
 		phase = Phase.FINAL_NPC
-		DialogUi.show_chapter_message("Customer: " + npc_text)
+		DialogUi.show_chapter_message("Customer: " + npc_text, npc_portrait)
 	elif not npc_text.is_empty():
 		phase = Phase.NPC_MESSAGE
-		DialogUi.show_chapter_message("Customer: " + npc_text)
+		DialogUi.show_chapter_message("Customer: " + npc_text, npc_portrait)
 	else:
 		_begin_record(str(_turn.get("record_text", "")), str(_turn.get("next_id", "")))
 
@@ -77,7 +84,7 @@ func _on_message_closed() -> void:
 				_show_turn(str(_turn.get("next_id", "")))
 		Phase.FINAL_NPC:
 			phase = Phase.FINAL_PLAYER
-			DialogUi.show_chapter_message("Player: " + str(_turn.get("player_text", "")))
+			DialogUi.show_chapter_message("Player: " + str(_turn.get("player_text", "")), player_portrait)
 		Phase.FINAL_PLAYER:
 			_finish_dialogue()
 
@@ -97,7 +104,7 @@ func _on_choice_selected(index: int) -> void:
 func _begin_record(text: String, next_id: String) -> void:
 	phase = Phase.RECORDING
 	_record_next_id = next_id
-	Record.show_record_ui(text, str(_turn.get("locale", "en-US")), session_id, record_count + 1)
+	Record.show_record_ui(text, str(_turn.get("locale", "en-US")), session_id, record_count + 1, player_portrait)
 
 func _on_record_finished() -> void:
 	if not active or phase != Phase.RECORDING:

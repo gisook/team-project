@@ -6,6 +6,7 @@ signal chapter_choice_selected(index: int)
 
 @onready var dialog_box = $DialogBox
 @onready var text_label = $DialogBox/TextureRect/TextLabel
+@onready var portrait_rect: TextureRect = $DialogBox/TextureRect/Portrait
 @onready var vbox_container = $DialogBox/VBoxContainer
 
 var choice_button_scene = preload("res://scenes/system/choice_button.tscn")
@@ -15,36 +16,38 @@ var chapter_has_choices: bool = false
 func _ready() -> void:
 	dialog_box.hide()
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text_label.add_theme_font_size_override("font_size", 24)
+	text_label.add_theme_font_size_override("font_size", 22)
 	# Keep the existing texture but allow longer English sentences to wrap.
 	vbox_container.add_theme_constant_override("separation", 10)
 
-func show_message(text: String) -> void:
+func show_message(text: String, portrait: Texture2D = null) -> void:
 	chapter_mode = false
-	_show_text(text)
+	_show_text(text, portrait)
 
-func show_choices(text: String, choices: Array) -> void:
+func show_choices(text: String, choices: Array, portrait: Texture2D = null) -> void:
 	chapter_mode = false
-	_show_text(text)
+	_show_text(text, portrait)
 	for choice_text in choices:
 		var button = _make_choice_button(str(choice_text))
 		button.pressed.connect(on_choice_clicked.bind(str(choice_text)))
 
-func show_chapter_message(text: String) -> void:
+func show_chapter_message(text: String, portrait: Texture2D = null) -> void:
 	chapter_mode = true
 	chapter_has_choices = false
-	_show_text(text + "\n[Enter]")
+	_show_text(text + "\n[Enter]", portrait)
 
-func show_chapter_choices(text: String, choices: Array) -> void:
+func show_chapter_choices(text: String, choices: Array, portrait: Texture2D = null) -> void:
 	chapter_mode = true
 	chapter_has_choices = true
-	_show_text(text)
+	_show_text(text, portrait)
 	for index in range(choices.size()):
 		var button = _make_choice_button(str(choices[index]))
 		button.pressed.connect(_on_chapter_choice_clicked.bind(index))
 
-func _show_text(text: String) -> void:
+func _show_text(text: String, portrait: Texture2D = null) -> void:
 	clear_choices()
+	portrait_rect.texture = portrait
+	portrait_rect.visible = portrait != null
 	text_label.text = text
 	dialog_box.show()
 
