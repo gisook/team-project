@@ -1,6 +1,58 @@
-[gd_scene format=3 uid="uid://dki0cifjwa51"]
+[gd_scene load_steps=9 format=3 uid="uid://dki0cifjwa51"]
 
 [ext_resource type="Script" uid="uid://87semyv56ggo" path="res://scenes/field/print_score.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://image/Sprout Lands - UI Pack - Basic pack/Sprite sheets/Result.png" id="2_result"]
+[ext_resource type="FontFile" path="res://font/pixelFont-7-8x14-sproutLands.ttf" id="3_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.908, 0.812, 0.651, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.667, 0.475, 0.349, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.953, 0.88, 0.737, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.667, 0.475, 0.349, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.769, 0.604, 0.424, 1)
+border_width_left = 3
+border_width_top = 5
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.565, 0.384, 0.365, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_disabled"]
+bg_color = Color(0.75, 0.65, 0.52, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.64, 0.55, 0.45, 1)
+
+[sub_resource type="Theme" id="Theme_result"]
+default_font = ExtResource("3_font")
+default_font_size = 22
+Label/colors/font_color = Color(0.29, 0.17, 0.12, 1)
+Button/colors/font_color = Color(0.29, 0.17, 0.12, 1)
+Button/colors/font_hover_color = Color(0.29, 0.17, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.29, 0.17, 0.12, 1)
+Button/colors/font_focus_color = Color(0.29, 0.17, 0.12, 1)
+Button/colors/font_disabled_color = Color(0.4, 0.34, 0.29, 1)
+Button/styles/normal = SubResource("StyleBoxFlat_normal")
+Button/styles/hover = SubResource("StyleBoxFlat_hover")
+Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
+Button/styles/disabled = SubResource("StyleBoxFlat_disabled")
 
 [node name="PrintScore" type="Control" unique_id=1405292927]
 layout_mode = 3
@@ -9,6 +61,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_result")
+texture_filter = 1
 script = ExtResource("1_script")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2069700425]
@@ -19,7 +73,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.08, 0.09, 0.12, 1)
+color = Color(0.16, 0.22, 0.19, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=701704219]
 layout_mode = 1
@@ -28,36 +82,53 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 32
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=324140767]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 24
+ratio = 1.4285714
 
-[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1023278994]
+[node name="ResultPanel" type="Control" parent="MarginContainer/AspectRatioContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "RESULT"
-horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer" unique_id=860199283]
+[node name="ResultImage" type="TextureRect" parent="MarginContainer/AspectRatioContainer/ResultPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_result")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/AspectRatioContainer/ResultPanel" unique_id=324140767]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.055
+anchor_top = 0.195
+anchor_right = 0.945
+anchor_bottom = 0.95
+theme_override_constants/separation = 12
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/AspectRatioContainer/ResultPanel/VBoxContainer" unique_id=860199283]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="ResultsList" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer" unique_id=953355916]
+[node name="ResultsList" type="VBoxContainer" parent="MarginContainer/AspectRatioContainer/ResultPanel/VBoxContainer/ScrollContainer" unique_id=953355916]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 32
+theme_override_constants/separation = 16
 
-[node name="ConfirmButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1247257676]
-custom_minimum_size = Vector2(180, 48)
+[node name="ConfirmButton" type="Button" parent="MarginContainer/AspectRatioContainer/ResultPanel/VBoxContainer" unique_id=1247257676]
+custom_minimum_size = Vector2(180, 50)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 22
-text = "ok"
+theme_override_font_sizes/font_size = 24
+text = "OK"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="MarginContainer/AspectRatioContainer/ResultPanel/VBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
