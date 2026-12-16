@@ -197,7 +197,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(20, 25)
 
-[node name="Npc1" type="CharacterBody2D" unique_id=972488981]
+[node name="Npc1" type="CharacterBody2D" unique_id=972488981 groups=["furniture_actor"]]
 script = ExtResource("1_3ap3c")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=834087118]
@@ -207,3 +207,6 @@ animation = &"idle_down"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1349224378]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="FurnitureFoot" type="Marker2D" parent="."]
+position = Vector2(0, 16)
