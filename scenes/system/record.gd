@@ -7,10 +7,15 @@ const SAVE_DIR: String = "user://recorded"
 const RECORD_BUS_NAME: String = "Record"
 const RECORD_EFFECT_INDEX: int = 0
 const METER_EFFECT_INDEX: int = 1
-const DEFAULT_LOCALE: String = "ko-KR"
+const DEFAULT_LOCALE: String = "en-US"
+const Portrait = preload("res://scenes/system/dialogue_portrait.gd")
+var current_locale: String = DEFAULT_LOCALE
+var current_session_id: String = ""
+var current_record_order: int = 0
 
 @onready var panel = $Panel
-@onready var target_text_label = $Panel/TargetTextLabel
+@onready var target_text_label = $Panel/PlayerTextbox/TextLabel
+@onready var portrait_rect: TextureRect = $Panel/PlayerTextbox/Portrait
 @onready var record_button = $Panel/Button
 @onready var mic_player = $MicPlayer
 @onready var audio_check = $Panel/AudioCheck
@@ -76,13 +81,20 @@ func _ready() -> void:
 
 
 # 외부 대화창 등에서 호출합니다.
-func show_record_ui(target_text: String) -> void:
+func show_record_ui(target_text: String, locale: String = DEFAULT_LOCALE, session_id: String = "", record_order: int = 0, portrait: Texture2D = null) -> void:
 	# 이미 녹음 중이면 새 문장으로 덮어쓰지 않습니다.
 	if is_recording:
 		push_warning("이미 녹음 중입니다.")
 		return
 
 	target_text_label.text = target_text
+	if portrait == null:
+		portrait = Portrait.from_player(get_tree())
+	portrait_rect.texture = portrait
+	portrait_rect.visible = portrait != null
+	current_locale = locale
+	current_session_id = session_id
+	current_record_order = record_order
 
 	_reset_record_button()
 
@@ -179,7 +191,9 @@ func _stop_recording_and_save() -> void:
 	session_records.append({
 		"file_path": save_path,
 		"text": target_text_label.text,
-		"locale": DEFAULT_LOCALE
+		"locale": current_locale,
+		"session_id": current_session_id,
+		"record_order": current_record_order
 	})
 
 	print("녹음 파일 저장 완료: ", save_path)

@@ -1,6 +1,8 @@
 extends Control
 
 const NEXT_SCENE: String = "res://scenes/field/myroom.tscn"
+const ENDING_SCENE: String = "res://scenes/field/ending.tscn"
+const LOADING_SCENE: String = "res://scenes/system/Loading.tscn"
 
 var evaluation_results: Array = []
 var is_transitioning: bool = false
@@ -61,6 +63,18 @@ func set_results(new_results: Array) -> void:
 func _show_results() -> void:
 	_clear_results_list()
 
+	if DialogueManager.dialogue_completed:
+		var pending: int = DialogueManager.get_pending_records().size()
+		_add_text("이번 대화 발음 평가: %d / %d개 완료" % [evaluation_results.size(), DialogueManager.expected_records], 22)
+		if pending > 0:
+			_add_text("평가에 실패한 %d개 파일이 남았습니다. 다시 시도하세요." % pending, 20)
+			confirm_button.text = "실패한 녹음 다시 분석"
+		elif DialogueManager.evaluation_complete():
+			confirm_button.text = "엔딩 보기"
+		else:
+			confirm_button.text = "평가 결과 누락"
+			confirm_button.disabled = true
+
 	if evaluation_results.is_empty():
 		_add_text(
 			"발음 평가 결과가 없습니다.\n"
@@ -91,6 +105,7 @@ func _show_results() -> void:
 		)
 
 		var score_value: Variant = entry.get("result", null)
+		var reference_text: String = str(entry.get("reference_text", ""))
 
 		# 평가 항목별로 묶어서 표시합니다.
 		var item := VBoxContainer.new()
@@ -104,6 +119,9 @@ func _show_results() -> void:
 			"%d. %s" % [index + 1, file_name],
 			20
 		)
+
+		if not reference_text.is_empty():
+			_add_text_to(item, reference_text, 18)
 
 		if score_value is Dictionary:
 			var score: Dictionary = score_value
@@ -202,7 +220,18 @@ func _on_confirm_button_pressed() -> void:
 	is_transitioning = true
 	confirm_button.disabled = true
 
-	var err := get_tree().change_scene_to_file(NEXT_SCENE)
+	var target_scene: String = NEXT_SCENE
+	if DialogueManager.dialogue_completed:
+		if not DialogueManager.get_pending_records().is_empty():
+			target_scene = LOADING_SCENE
+		elif DialogueManager.evaluation_complete():
+			target_scene = ENDING_SCENE
+		else:
+			is_transitioning = false
+			confirm_button.disabled = true
+			return
+
+	var err := get_tree().change_scene_to_file(target_scene)
 
 	if err != OK:
 		is_transitioning = false
