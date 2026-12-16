@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/furniture.tscn" id="1_base"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_base"]
+size = Vector2(32, 8)
+
+[node name="ProductShelf" instance=ExtResource("1_base")]
+
+[node name="Visual" parent="." index="0"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAKAEQAAAAAAAEAAAAKAEUAAAAAAAIAAAAKAEYAAAABAAAAAAALAEQAAAABAAEAAAALAEUAAAABAAIAAAALAEYAAAA=")
+
+[node name="BaseCollision" type="CollisionShape2D" parent="." index="1"]
+position = Vector2(16, 36)
+shape = SubResource("RectangleShape2D_base")

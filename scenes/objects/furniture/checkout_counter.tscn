@@ -1,0 +1,22 @@
+[gd_scene format=4 uid="uid://pnweej12djpn"]
+
+[ext_resource type="PackedScene" path="res://scenes/objects/furniture/furniture.tscn" id="1_base"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(46, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(9, 40)
+
+[node name="CheckoutCounter" unique_id=1986138523 instance=ExtResource("1_base")]
+
+[node name="Visual" parent="." index="0"]
+tile_map_data = PackedByteArray("AAAAAAIAAAAGAAcAAAABAAIAAAABAAgAAAACAAEAAAADAAgAAAACAAIAAAADAAkAAAADAAAAAAACAAcAAAADAAEAAAACAAcAAAADAAIAAAACAAgAAAA=")
+
+[node name="HorizontalCollision" type="CollisionShape2D" parent="." index="1" unique_id=873705370]
+position = Vector2(38, 44)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="VerticalCollision" type="CollisionShape2D" parent="." index="2" unique_id=779059612]
+position = Vector2(56.5, 20)
+shape = SubResource("RectangleShape2D_vertical")

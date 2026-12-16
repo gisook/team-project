@@ -388,7 +388,7 @@ size = Vector2(16, 1)
 [sub_resource type="CircleShape2D" id="CircleShape2D_xrivr"]
 radius = 41.01219
 
-[node name="Maincharacter" type="CharacterBody2D" unique_id=345337222]
+[node name="Maincharacter" type="CharacterBody2D" unique_id=345337222 groups=["furniture_actor"]]
 script = ExtResource("1_qi6gs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1323850947]
@@ -404,3 +404,6 @@ shape = SubResource("RectangleShape2D_xrivr")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=1940299548]
 position = Vector2(0, 6)
 shape = SubResource("CircleShape2D_xrivr")
+
+[node name="FurnitureFoot" type="Marker2D" parent="."]
+position = Vector2(0, 14.5)
